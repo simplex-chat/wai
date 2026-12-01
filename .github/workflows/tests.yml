@@ -62,5 +62,6 @@ jobs:
           ghc-version: ${{ matrix.ghc }}
           cabal-version: "3.18.2.0"
 
-      - working-directory: warp
-        run: cabal test --ignore-project --index-state=2026-11-28T00:00:00Z
+      - run: |
+          echo "packages: warp" > cabal.project.warp
+          cabal test warp --project-file=cabal.project.warp --index-state=2026-11-28T00:00:00Z
