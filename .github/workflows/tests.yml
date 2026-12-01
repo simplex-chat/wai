@@ -46,3 +46,21 @@ jobs:
               EXTRA="--no-run-tests"
             fi
             stack test --no-terminal ${{ matrix.args }} --haddock --no-haddock-deps --bench --no-run-benchmarks $EXTRA
+
+  warp:
+    name: "warp, GHC ${{ matrix.ghc }}"
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        ghc: ["9.6.3", "9.14.1"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: simplex-chat/setup-haskell-action@v2
+        with:
+          ghc-version: ${{ matrix.ghc }}
+          cabal-version: "3.18.2.0"
+
+      - working-directory: warp
+        run: cabal test --ignore-project --index-state=2026-11-28T00:00:00Z
