@@ -34,6 +34,17 @@ jobs:
 #          restore-keys: |
 #            ${{ runner.os }}-${{ matrix.resolver }}-
 
+      - name: Install Stack [MACOS]
+        if: matrix.os == 'macos-latest'
+        uses: haskell-actions/setup@v2
+        with:
+          enable-stack: true
+          stack-no-global: true
+
+      - name: Link with the Command Line Tools [MACOS]
+        if: matrix.os == 'macos-latest'
+        run: sudo xcode-select -s /Library/Developer/CommandLineTools
+
       - name: Build and run tests
         shell: bash
         run: |
