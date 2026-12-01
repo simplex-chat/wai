@@ -15,7 +15,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         args:
-        - "--resolver nightly --stack-yaml stack-nightly.yaml"
+        - "--stack-yaml stack-nightly.yaml"
         - "--resolver lts-21"
         - "--resolver lts-20 --stack-yaml stack-lts-20.yaml"
         - "--resolver lts-19"
